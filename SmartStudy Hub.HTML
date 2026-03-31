@@ -1,0 +1,2801 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartStudy Hub | Interactive Learning Platform</title>
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+    <style>
+        /* ====== CSS RESET & BASE STYLES ====== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Color Palette (Dark Neon Theme) */
+            --primary-color: #8B5CF6;
+            /* Vibrant Purple */
+            --primary-dark: #7C3AED;
+            --primary-light: #A78BFA;
+            --accent-yellow: #0891b2;
+            --secondary-color: #06B6D4;
+            /* Neon Cyan */
+            --secondary-dark: #0891B2;
+            --accent-color: #EC4899;
+            /* Pink/Magenta */
+            --text-color: #F9FAFB;
+            /* White */
+            --text-light: #D1D5DB;
+            /* Light Grey */
+            --text-lighter: #9CA3AF;
+            --bg-color: #0F111A;
+            /* Deep Navy/Black */
+            --bg-light: #1F2937;
+            /* Dark Grey for distinct sections */
+            --bg-dark: #111827;
+            --card-bg: rgba(30, 32, 45, 0.95);
+            /* Dark semi-transparent */
+            --border-color: #374151;
+            --border-color: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --radius: 8px;
+            --radius-lg: 12px;
+            --transition: all 0.3s ease;
+
+            /* Typography */
+            --font-primary: 'Inter', sans-serif;
+            --font-heading: 'Poppins', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ====== TYPOGRAPHY ====== */
+        h1,
+        h2,
+        h3,
+        h4,
+        h5 {
+            font-family: var(--font-heading);
+            font-weight: 600;
+            line-height: 1.3;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+        }
+
+        h2 {
+            font-size: 2rem;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        a {
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .highlight {
+            color: var(--primary-color);
+            background: linear-gradient(135deg, #60A5FA, #A78BFA, #F472B6);
+            background-size: 200% auto;
+            background-clip: text;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientFlow 5s ease infinite;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            text-shadow: 0 0 30px rgba(139, 92, 246, 0.3);
+        }
+
+        @keyframes gradientFlow {
+            to {
+                background-position: 200% center;
+            }
+        }
+
+        .logo:hover .logo-text {
+            transform: scale(1.05);
+            transition: transform 0.3s ease;
+        }
+
+        .logo-text {
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+
+        .logo-img {
+            height: 40px;
+            width: auto;
+            margin-right: 12px;
+            border-radius: 6px;
+        }
+
+        /* ====== BUTTONS ====== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition);
+            text-align: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, #A855F7 0%, #3B82F6 100%);
+            color: white;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(168, 85, 247, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(139, 92, 246, 0.6);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--secondary-color);
+            border: 2px solid var(--secondary-color);
+            box-shadow: 0 4px 15px rgba(6, 182, 212, 0.1);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--secondary-color);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(6, 182, 212, 0.4);
+        }
+
+        .btn-login {
+            background: linear-gradient(90deg, #A855F7 0%, #3B82F6 100%);
+            color: white;
+            padding: 8px 24px;
+            border-radius: 50px;
+            box-shadow: 0 4px 10px rgba(168, 85, 247, 0.3);
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(168, 85, 247, 0.5);
+            filter: brightness(1.1);
+        }
+
+        .btn-signup {
+            background: linear-gradient(90deg, #EC4899 0%, #A855F7 100%);
+            color: white;
+            padding: 8px 24px;
+            border-radius: 50px;
+            box-shadow: 0 4px 10px rgba(236, 72, 153, 0.3);
+            border: none;
+            font-weight: 600;
+        }
+
+        .btn-signup:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(236, 72, 153, 0.5);
+            filter: brightness(1.1);
+        }
+
+        .btn-module {
+            display: inline-block;
+            background: linear-gradient(90deg, #A855F7 0%, #3B82F6 100%);
+            color: white;
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            margin-top: 1rem;
+            transition: var(--transition);
+            box-shadow: 0 4px 10px rgba(168, 85, 247, 0.3);
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .btn-module:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(168, 85, 247, 0.5);
+            filter: brightness(1.1);
+        }
+
+        /* ====== HEADER & NAVIGATION ====== */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: var(--bg-color);
+            box-shadow: 0 2px 10px rgba(223, 218, 218, 0.1);
+        }
+
+        .navbar {
+            padding: 1rem 0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-yellow);
+        }
+
+        .logo i {
+            color: var(--accent-yellow);
+            margin-right: 10px;
+            font-size: 1.8rem;
+        }
+
+        .logo-highlight {
+            color: var(--primary-color);
+        }
+
+        /* Desktop Navigation */
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        /* Desktop nav buttons */
+        .nav-menu .nav-link {
+            background-color: transparent;
+            color: var(--text-color);
+            padding: 8px 16px;
+            border-radius: 24px;
+            transition: var(--transition);
+            box-shadow: none;
+        }
+
+        .nav-menu .nav-link:hover {
+            color: var(--secondary-color);
+            background-color: rgba(255, 255, 255, 0.05);
+            transform: translateY(-2px);
+        }
+
+        /* Active state */
+        .nav-menu .nav-link.active {
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        .nav-link {
+            color: var(--text-color);
+            font-weight: 500;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-link.active {
+            color: var(--primary-color);
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--primary-color);
+        }
+
+        .nav-link:hover {
+            color: var(--primary-color);
+        }
+
+        /* Mobile Navigation Toggle */
+        .nav-toggle {
+            display: none;
+        }
+
+        .nav-toggle-label {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 48px;
+            background-color: #27213c;
+            border-radius: 12px;
+            cursor: pointer;
+            position: relative;
+            z-index: 101;
+            transition: var(--transition);
+        }
+
+        .nav-toggle-label .bars {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .nav-toggle-label span {
+            display: block;
+            width: 28px;
+            height: 4px;
+            background-color: #a855f7;
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+
+        /* Mobile Navigation Menu */
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #0f111a;
+            z-index: 100;
+            padding: 100px 25px 40px;
+            overflow-y: auto;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .mobile-nav-menu {
+            list-style: none;
+        }
+
+        .mobile-nav-item {
+            margin-bottom: 0.5rem;
+        }
+
+        .mobile-nav-link {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #8b5cf6;
+            padding: 18px 0;
+            border-bottom: 1.5px solid #1f2937;
+            gap: 15px;
+            transition: var(--transition);
+        }
+
+        .mobile-nav-link i {
+            width: 35px;
+            text-align: center;
+            font-size: 1.4rem;
+        }
+
+        .mobile-nav-link.active {
+            color: #8b5cf6;
+        }
+
+        .mobile-nav-link:hover {
+            color: #a78bfa;
+            padding-left: 5px;
+        }
+
+        .mobile-nav-link.btn-login {
+            background: linear-gradient(90deg, #8b5cf6 0%, #3b82f6 100%);
+            color: white;
+            padding: 18px;
+            border-radius: 50px;
+            justify-content: center;
+            margin-top: 2rem;
+            border-bottom: none;
+            box-shadow: 0 4px 15px rgba(139, 92, 246, 0.4);
+            font-size: 1.4rem;
+        }
+
+        .mobile-nav-link.btn-signup {
+            background: linear-gradient(90deg, #ec4899 0%, #a855f7 100%);
+            color: white;
+            padding: 18px;
+            border-radius: 50px;
+            justify-content: center;
+            margin-top: 1rem;
+            border-bottom: none;
+            box-shadow: 0 4px 15px rgba(236, 72, 153, 0.4);
+            font-size: 1.4rem;
+        }
+
+        /* Show mobile menu when checkbox is checked */
+        .nav-toggle:checked~.mobile-nav {
+            opacity: 1;
+            visibility: visible;
+            display: block;
+        }
+
+        .nav-toggle:checked~.nav-toggle-label span:nth-child(1) {
+            transform: translateY(9px) rotate(45deg);
+        }
+
+        .nav-toggle:checked~.nav-toggle-label span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .nav-toggle:checked~.nav-toggle-label span:nth-child(3) {
+            transform: translateY(-9px) rotate(-45deg);
+        }
+
+        /* ====== HERO SECTION ====== */
+        .hero {
+            padding: 4rem 0;
+            background-color: var(--bg-light);
+            overflow: hidden;
+        }
+
+        .hero .container {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-title {
+            font-size: 2.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .hero-image-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+        }
+
+        .hero-img-element {
+            max-width: 100%;
+            height: auto;
+            border-radius: var(--radius-lg);
+            filter: drop-shadow(0 20px 30px rgba(67, 97, 238, 0.15));
+            animation: float 6s ease-in-out infinite;
+        }
+
+
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-20px) rotate(5deg);
+            }
+        }
+
+        /* ====== MODULES SECTION ====== */
+        .modules {
+            padding: 5rem 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .module-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .module-card {
+            background-color: var(--card-bg);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .module-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .module-image {
+            height: 200px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .module-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .module-card:hover .module-image img {
+            transform: scale(1.05);
+        }
+
+        .module-category {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .module-content {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .module-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .module-description {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            flex-grow: 1;
+        }
+
+        .module-features {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .module-feature {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .module-feature i {
+            color: var(--primary-color);
+        }
+
+        /* ====== ABOUT SECTION ====== */
+        .about {
+            padding: 5rem 0;
+            background-color: var(--bg-light);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature {
+            text-align: center;
+            padding: 2rem;
+            background-color: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .feature:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background-color: var(--primary-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 1.8rem;
+            color: var(--primary-color);
+        }
+
+        .feature-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .feature-description {
+            color: var(--text-light);
+        }
+
+        /* ====== FOOTER ====== */
+        .footer {
+            background-color: var(--bg-dark);
+            color: white;
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-logo .logo-text {
+            color: white;
+        }
+
+        .footer-description {
+            color: #cbd5e1;
+            margin: 1rem 0;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(248, 242, 236, 0.1);
+            border-radius: 50%;
+            color: white;
+        }
+
+        .social-link:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+
+        .footer-title {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: #cbd5e1;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-light);
+        }
+
+        .footer-contact {
+            list-style: none;
+        }
+
+        .footer-contact li {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #cbd5e1;
+        }
+
+        .footer-contact i {
+            color: var(--primary-light);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(248, 242, 236, 0.1);
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        /* ====== MODULE PAGE STYLES ====== */
+        .module-main {
+            padding-top: 2rem;
+        }
+
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 1rem;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb a {
+            color: var(--text-light);
+        }
+
+        .breadcrumb a:hover {
+            color: var(--primary-color);
+        }
+
+        .breadcrumb span.separator {
+            margin: 0 5px;
+            color: var(--text-lighter);
+        }
+
+        .module-title {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .module-subtitle {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .module-meta {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .module-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-light);
+        }
+
+        .module-meta-item i {
+            color: var(--primary-color);
+        }
+
+        .module-content-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 3rem;
+        }
+
+        .module-section {
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .module-section-title {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .module-section-description {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Video Section */
+        .video-container {
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .lesson-video {
+            width: 100%;
+            height: auto;
+            display: block;
+            background-color: #000;
+        }
+
+        .video-controls-info {
+            padding: 1rem;
+            background-color: var(--bg-light);
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .video-controls-info i {
+            color: var(--primary-color);
+            margin-right: 8px;
+        }
+
+        /* Diagram Section */
+        .diagram-container {
+            background-color: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .diagram {
+            width: 100%;
+            height: 300px;
+            position: relative;
+            background-color: #f8fafc;
+            border-radius: var(--radius);
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+        }
+
+        .axis {
+            position: absolute;
+            background-color: var(--text-color);
+        }
+
+        .x-axis {
+            width: 80%;
+            height: 2px;
+            bottom: 50px;
+            left: 10%;
+        }
+
+        .y-axis {
+            width: 2px;
+            height: 80%;
+            left: 50%;
+            top: 10%;
+        }
+
+        .curve {
+            position: absolute;
+            width: 80%;
+            height: 2px;
+            background-color: var(--primary-color);
+            border-radius: 2px;
+            bottom: 150px;
+            left: 10%;
+            transform: rotate(0deg);
+        }
+
+        .curve::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-color: var(--primary-color);
+            border-radius: 2px;
+            animation: wave 4s ease-in-out infinite;
+        }
+
+        .tangent-line {
+            position: absolute;
+            width: 30%;
+            height: 2px;
+            background-color: var(--secondary-color);
+            bottom: 150px;
+            left: 35%;
+            transform: rotate(20deg);
+            transform-origin: left center;
+            animation: rotateTangent 8s linear infinite;
+        }
+
+        .moving-point {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background-color: var(--accent-color);
+            border-radius: 50%;
+            bottom: 145px;
+            left: 35%;
+            animation: movePoint 8s linear infinite;
+        }
+
+        .point-label {
+            position: absolute;
+            bottom: 120px;
+            left: 32%;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        .slope-display {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 8px 15px;
+            border-radius: var(--radius);
+            font-weight: 600;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes wave {
+
+            0%,
+            100% {
+                transform: translateX(0) scaleY(1);
+            }
+
+            25% {
+                transform: translateX(25%) scaleY(1.2);
+            }
+
+            50% {
+                transform: translateX(50%) scaleY(0.8);
+            }
+
+            75% {
+                transform: translateX(75%) scaleY(1.1);
+            }
+        }
+
+        @keyframes rotateTangent {
+
+            0%,
+            100% {
+                transform: rotate(20deg);
+            }
+
+            25% {
+                transform: rotate(5deg);
+            }
+
+            50% {
+                transform: rotate(-10deg);
+            }
+
+            75% {
+                transform: rotate(15deg);
+            }
+        }
+
+        @keyframes movePoint {
+
+            0%,
+            100% {
+                left: 35%;
+                bottom: 145px;
+            }
+
+            25% {
+                left: 45%;
+                bottom: 155px;
+            }
+
+            50% {
+                left: 55%;
+                bottom: 140px;
+            }
+
+            75% {
+                left: 65%;
+                bottom: 160px;
+            }
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .diagram-controls {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .control-info {
+            flex: 1;
+            min-width: 250px;
+            padding: 1rem;
+            background-color: var(--bg-light);
+            border-radius: var(--radius);
+            color: var(--text-light);
+        }
+
+        .control-info i {
+            color: var(--primary-color);
+            margin-right: 8px;
+        }
+
+        .diagram-legend {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding: 1rem;
+            background-color: var(--bg-light);
+            border-radius: var(--radius);
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+        }
+
+        .legend-color {
+            width: 15px;
+            height: 15px;
+            border-radius: 3px;
+        }
+
+        .curve-color {
+            background-color: var(--primary-color);
+        }
+
+        .tangent-color {
+            background-color: var(--secondary-color);
+        }
+
+        .point-color {
+            background-color: var(--accent-color);
+        }
+
+        /* Audio Section */
+        .audio-container {
+            background-color: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .audio-player {
+            padding: 1.5rem;
+        }
+
+        .audio-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .audio-info i {
+            font-size: 2rem;
+            color: var(--primary-color);
+        }
+
+        .audio-info h3 {
+            margin-bottom: 0.2rem;
+        }
+
+        .audio-info p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 0;
+        }
+
+        .lesson-audio {
+            width: 100%;
+            margin-bottom: 1.5rem;
+        }
+
+        .audio-transcript {
+            padding: 1rem;
+            background-color: var(--bg-light);
+            border-radius: var(--radius);
+        }
+
+        .audio-transcript h4 {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .audio-transcript i {
+            color: var(--primary-color);
+        }
+
+        .audio-transcript p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 0;
+        }
+
+        /* Quiz Section */
+        .quiz-container {
+            background-color: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 2rem;
+        }
+
+        .quiz-form {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .quiz-question {
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .question-title {
+            font-size: 1.2rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 15px;
+            background-color: var(--bg-light);
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .option:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .option input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .option-text {
+            font-weight: 500;
+        }
+
+        .quiz-hint {
+            margin-top: 1rem;
+        }
+
+        .hint-toggle {
+            background: linear-gradient(90deg, #A855F7 0%, #3B82F6 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            border: 2px solid #A855F7;
+            border-radius: 50px;
+            padding: 5px 15px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 0.9rem;
+            display: inline-block;
+            transition: var(--transition);
+        }
+
+        .hint-toggle:hover {
+            background: linear-gradient(90deg, #A855F7 0%, #3B82F6 100%);
+            -webkit-background-clip: initial;
+            background-clip: initial;
+            -webkit-text-fill-color: white;
+            color: white;
+            border-color: transparent;
+            transform: translateY(-2px);
+        }
+
+        .hint-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+            background-color: var(--bg-light);
+            border-radius: var(--radius);
+            margin-top: 10px;
+        }
+
+        .hint-toggle:focus+.hint-content,
+        .hint-toggle:hover+.hint-content {
+            max-height: 200px;
+            padding: 1rem;
+        }
+
+        .quiz-submit {
+            text-align: center;
+            padding-top: 1rem;
+        }
+
+        .quiz-note {
+            margin-top: 1rem;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .quiz-note i {
+            color: var(--primary-color);
+        }
+
+        /* Sidebar */
+        .module-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .sidebar-card {
+            background-color: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 1.5rem;
+        }
+
+        .sidebar-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.1rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .sidebar-title i {
+            color: var(--primary-color);
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu-item {
+            margin-bottom: 10px;
+        }
+
+        .sidebar-menu-item a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            border-radius: var(--radius);
+            color: var(--text-color);
+            transition: var(--transition);
+        }
+
+        .sidebar-menu-item a:hover {
+            background-color: var(--bg-light);
+            color: var(--primary-color);
+        }
+
+        .sidebar-menu-item.active a {
+            background-color: var(--primary-light);
+            color: var(--primary-dark);
+            font-weight: 600;
+        }
+
+        .sidebar-menu-item i {
+            width: 20px;
+            text-align: center;
+        }
+
+        .progress-container {
+            margin-bottom: 1.5rem;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background-color: var(--border-color);
+            border-radius: 4px;
+            margin-bottom: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: var(--secondary-color);
+            border-radius: 4px;
+            transition: width 1s ease;
+        }
+
+        .progress-text {
+            text-align: center;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        .progress-items {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .progress-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+        }
+
+        .progress-item.completed i {
+            color: var(--secondary-color);
+        }
+
+        .progress-item.current i {
+            color: var(--primary-color);
+        }
+
+        .progress-item i {
+            font-size: 1rem;
+        }
+
+        .tips-list {
+            list-style: none;
+        }
+
+        .tips-list li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+        }
+
+        .tips-list i {
+            color: var(--secondary-color);
+        }
+
+        .share-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .share-button {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .share-button.facebook,
+        .share-button.twitter,
+        .share-button.linkedin,
+        .share-button.link {
+            background: linear-gradient(135deg, #A855F7 0%, #3B82F6 100%);
+            box-shadow: 0 4px 10px rgba(168, 85, 247, 0.3);
+        }
+
+        .share-button:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        /* Next Module Section */
+        .next-module {
+            padding: 4rem 0;
+            background-color: var(--bg-light);
+            margin-top: 3rem;
+        }
+
+        .next-module-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .next-module-subtitle {
+            text-align: center;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+        }
+
+        .next-module-card {
+            background-color: var(--card-bg);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .next-module-info {
+            flex: 1;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .next-module-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .next-module-info p {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+        }
+
+        .next-module-image {
+            flex: 1;
+            min-height: 250px;
+        }
+
+        .next-module-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* ====== RESPONSIVE DESIGN ====== */
+        @media (max-width: 1024px) {
+            .module-content-wrapper {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .module-sidebar {
+                order: -1;
+            }
+
+            .next-module-card {
+                flex-direction: column;
+            }
+
+            .next-module-image {
+                min-height: 200px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            h2 {
+                font-size: 1.7rem;
+            }
+
+            .hero .container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-title {
+                font-size: 2.2rem;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .image-placeholder {
+                width: 100%;
+                max-width: 400px;
+            }
+
+            .module-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-menu {
+                display: none;
+            }
+
+            .nav-toggle-label {
+                display: flex;
+            }
+
+            .module-content-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .diagram-controls {
+                flex-direction: column;
+            }
+
+            .control-info,
+            .diagram-legend {
+                min-width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+
+            .hero-title {
+                font-size: 1.8rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 250px;
+            }
+
+            .module-title {
+                font-size: 1.8rem;
+            }
+
+            .module-meta {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ====== LOGIN MODAL ====== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(15, 17, 26, 0.8);
+            backdrop-filter: blur(5px);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .login-card {
+            background-color: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: var(--radius-lg);
+            width: 100%;
+            max-width: 400px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transform: scale(0.9);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .modal-overlay.active .login-card {
+            transform: scale(1);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.2rem;
+            color: var(--text-light);
+            cursor: pointer;
+            background: none;
+            border: none;
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            color: var(--accent-color);
+            transform: rotate(90deg);
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .login-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #A855F7, #3B82F6);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-color);
+            font-size: 0.9rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--bg-dark);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            color: var(--text-color);
+            transition: var(--transition);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+        }
+
+        .login-submit {
+            width: 100%;
+            margin-top: 1rem;
+            cursor: pointer;
+        }
+
+        .login-footer {
+            margin-top: 1.5rem;
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .login-footer a {
+            color: var(--secondary-color);
+            font-weight: 600;
+        }
+
+        .login-footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="#home" class="logo">
+                    <img src="smartstudy_logo.png" alt="SmartStudy Hub Logo" class="logo-img">
+                    <span class="logo-text">SmartStudy<span class="logo-highlight">Hub</span></span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="#home" class="nav-link active">Home</a>
+                    </li>
+                    <li class="nav-item"><a href="#modules" class="nav-link">Modules</a>
+                    </li>
+                    <li class="nav-item"><a href="#module-demo" class="nav-link">
+                            Sample Module</a></li>
+                    <li class="nav-item"><a href="#about" class="nav-link">About</a>
+                    </li>
+                    <li class="nav-item"><a href="#contact" class="nav-link">Contact</a>
+                    </li>
+                    <li class="nav-item"><a href="#" class="nav-link btn-login">
+                            Login</a></li>
+                    <li class="nav-item"><a href="#" class="nav-link btn-signup">Sign
+                            Up</a></li>
+                </ul>
+
+                <!-- Mobile Navigation Toggle -->
+                <input type="checkbox" id="nav-toggle" class="nav-toggle">
+                <label for="nav-toggle" class="nav-toggle-label">
+                    <div class="bars">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </label>
+
+                <!-- Mobile Navigation Menu -->
+                <div class="mobile-nav">
+                    <ul class="mobile-nav-menu">
+                        <li class="mobile-nav-item"><a href="#home" class="mobile-nav-link active">Home</a></li>
+                        <li class="mobile-nav-item"><a href="#modules" class="mobile-nav-link">Modules</a></li>
+                        <li class="mobile-nav-item"><a href="#module-demo" class="mobile-nav-link">Sample Module</a>
+                        </li>
+                        <li class="mobile-nav-item"><a href="#about" class="mobile-nav-link">About</a></li>
+                        <li class="mobile-nav-item"><a href="#contact" class="mobile-nav-link">Contact</a></li>
+                        <li class="mobile-nav-item"><a href="#" class="mobile-nav-link btn-login">Login</a></li>
+                        <li class="mobile-nav-item"><a href="#" class="mobile-nav-link btn-signup">Sign Up</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1 class="hero-title">Master Complex Concepts with <span class="highlight">SmartStudy Hub</span>
+                    </h1>
+                    <p class="hero-subtitle">Interactive multimedia learning modules designed to enhance understanding
+                        and retention through videos, audio explanations, and visual diagrams.</p>
+                    <div class="hero-buttons">
+                        <a href="#modules" class="btn btn-primary">Explore Modules</a>
+                        <a href="#module-demo" class="btn btn-secondary">Try Sample Module</a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="hero-image-container">
+                        <img src="hero-image.png" alt="SmartStudy Hub 3D Hero Image" class="hero-img-element">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Modules Section -->
+        <section id="modules" class="modules">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Learning Modules</h2>
+                    <p class="section-subtitle">Explore our interactive modules covering various subjects and topics.
+                    </p>
+                </div>
+
+                <div class="module-grid">
+                    <!-- Module Card 1 -->
+                    <article class="module-card">
+                        <div class="module-image">
+                            <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80"
+                                alt="Mathematics module showing geometric shapes and formulas">
+                            <div class="module-category">Mathematics</div>
+                        </div>
+                        <div class="module-content">
+                            <h3 class="module-title">Advanced Calculus</h3>
+                            <p class="module-description">Master limits, derivatives, and integrals through interactive
+                                visualizations and step-by-step explanations.</p>
+                            <div class="module-features">
+                                <span class="module-feature"><i class="fas fa-video"></i> 8 Videos</span>
+                                <span class="module-feature"><i class="fas fa-chart-bar"></i> 5 Diagrams</span>
+                                <span class="module-feature"><i class="fas fa-question-circle"></i> 3 Quizzes</span>
+                            </div>
+                            <a href="calculus.html" class="btn-module">Start Learning</a>
+                        </div>
+                    </article>
+
+                    <!-- Module Card 2 -->
+                    <article class="module-card">
+                        <div class="module-image">
+                            <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80"
+                                alt="Physics module showing planetary motion and equations">
+                            <div class="module-category">Physics</div>
+                        </div>
+                        <div class="module-content">
+                            <h3 class="module-title">Classical Mechanics</h3>
+                            <p class="module-description">Understand Newton's laws, motion, and energy conservation with
+                                animated demonstrations.</p>
+                            <div class="module-features">
+                                <span class="module-feature"><i class="fas fa-video"></i> 10 Videos</span>
+                                <span class="module-feature"><i class="fas fa-chart-bar"></i> 7 Diagrams</span>
+                                <span class="module-feature"><i class="fas fa-question-circle"></i> 4 Quizzes</span>
+                            </div>
+                            <a href="physics.html" class="btn-module">Start Learning</a>
+                        </div>
+                    </article>
+
+                    <!-- Module Card 3 -->
+                    <article class="module-card">
+                        <div class="module-image">
+                            <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80"
+                                alt="Biology module showing cellular structure and DNA">
+                            <div class="module-category">Biology</div>
+                        </div>
+                        <div class="module-content">
+                            <h3 class="module-title">Cell Biology</h3>
+                            <p class="module-description">Explore cellular structures, functions, and processes with
+                                detailed 3D models and microscopy.</p>
+                            <div class="module-features">
+                                <span class="module-feature"><i class="fas fa-video"></i> 12 Videos</span>
+                                <span class="module-feature"><i class="fas fa-chart-bar"></i> 9 Diagrams</span>
+                                <span class="module-feature"><i class="fas fa-question-circle"></i> 5 Quizzes</span>
+                            </div>
+                            <a href="biology.html" class="btn-module">Start Learning</a>
+                        </div>
+                    </article>
+
+                    <!-- Module Card 4 -->
+                    <article class="module-card">
+                        <div class="module-image">
+                            <img src="https://images.unsplash.com/photo-1616401784845-180882ba9ba8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80"
+                                alt="Chemistry module showing molecular structures and reactions">
+                            <div class="module-category">Chemistry</div>
+                        </div>
+                        <div class="module-content">
+                            <h3 class="module-title">Organic Chemistry</h3>
+                            <p class="module-description">Learn about hydrocarbons, functional groups, and reaction
+                                mechanisms with molecular models.</p>
+                            <div class="module-features">
+                                <span class="module-feature"><i class="fas fa-video"></i> 15 Videos</span>
+                                <span class="module-feature"><i class="fas fa-chart-bar"></i> 10 Diagrams</span>
+                                <span class="module-feature"><i class="fas fa-question-circle"></i> 6 Quizzes</span>
+                            </div>
+                            <a href="chemistry.html" class="btn-module">Start Learning</a>
+                        </div>
+                    </article>
+
+                    <!-- Module Card 5 -->
+                    <article class="module-card">
+                        <div class="module-image">
+                            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80"
+                                alt="Computer Science module showing code and algorithms">
+                            <div class="module-category">Computer Science</div>
+                        </div>
+                        <div class="module-content">
+                            <h3 class="module-title">Data Structures</h3>
+                            <p class="module-description">Master arrays, linked lists, trees, and graphs with
+                                interactive visualizations and pseudocode.</p>
+                            <div class="module-features">
+                                <span class="module-feature"><i class="fas fa-video"></i> 14 Videos</span>
+                                <span class="module-feature"><i class="fas fa-chart-bar"></i> 12 Diagrams</span>
+                                <span class="module-feature"><i class="fas fa-question-circle"></i> 8 Quizzes</span>
+                            </div>
+                            <a href="cs.html" class="btn-module">Start Learning</a>
+                        </div>
+                    </article>
+
+                    <!-- Module Card 6 -->
+                    <article class="module-card">
+                        <div class="module-image">
+                            <img src="https://images.unsplash.com/photo-1529070538774-1843cb3265df?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80"
+                                alt="History module showing historical artifacts and timelines">
+                            <div class="module-category">History</div>
+                        </div>
+                        <div class="module-content">
+                            <h3 class="module-title">World War II</h3>
+                            <p class="module-description">Explore the causes, major events, and consequences of WWII
+                                through multimedia timelines.</p>
+                            <div class="module-features">
+                                <span class="module-feature"><i class="fas fa-video"></i> 9 Videos</span>
+                                <span class="module-feature"><i class="fas fa-chart-bar"></i> 6 Diagrams</span>
+                                <span class="module-feature"><i class="fas fa-question-circle"></i> 4 Quizzes</span>
+                            </div>
+                            <a href="history.html" class="btn-module">Start Learning</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Module Demo Section -->
+        <section id="module-demo" class="module-main">
+            <!-- Module Header -->
+
+
+            <!-- Module Content -->
+            <div class="container module-container">
+                <div class="module-content-wrapper">
+                    <!-- Main Content Column -->
+                    <div class="module-main-content">
+                        <!-- Video Section -->
+                        <section class="module-section">
+                            <h2 class="module-section-title">Video Lesson: Introduction to Limits</h2>
+                            <p class="module-section-description">Watch this video to understand the fundamental concept
+                                of limits in calculus.</p>
+
+                            <div class="video-container">
+                                <video class="lesson-video" controls
+                                    poster="https://images.unsplash.com/photo-1509228468518-180dd4864904?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80">
+                                    <!-- Using a sample video from a free source -->
+                                    <source
+                                        src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"
+                                        type="video/mp4">
+                                    <track src="captions.vtt" kind="captions" srclang="en" label="English" default>
+                                    Your browser does not support the video tag. Please consider upgrading your browser.
+                                </video>
+                                <div class="video-controls-info">
+                                    <p><i class="fas fa-info-circle"></i> Use the playback controls to pause, rewind, or
+                                        adjust the volume. Closed captions are available.</p>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Lecture Notes Section -->
+                        <section class="module-section" id="notes">
+                            <h2 class="module-section-title">Lecture Notes: Key Concepts</h2>
+                            <p class="module-section-description">Review the core definitions and formulas covered in
+                                this module.</p>
+
+                            <div class="audio-transcript"
+                                style="background-color: var(--card-bg); border: 1px solid var(--border-color);">
+                                <h4><i class="fas fa-book-open"></i> Limits</h4>
+                                <p style="margin-bottom: 1rem;">The limit of a function <em>f(x)</em> as <em>x</em>
+                                    approaches <em>c</em> is <em>L</em> if <em>f(x)</em> gets arbitrarily close to
+                                    <em>L</em> for all <em>x</em> sufficiently close to <em>c</em>.
+                                </p>
+                                <div
+                                    style="background: var(--bg-dark); padding: 10px; border-radius: 4px; margin-bottom: 1.5rem; font-family: monospace; color: var(--accent-yellow);">
+                                    lim<sub>x&to;c</sub> f(x) = L
+                                </div>
+
+                                <h4><i class="fas fa-pencil-ruler"></i> The Derivative</h4>
+                                <p style="margin-bottom: 1rem;">The derivative represents the instantaneous rate of
+                                    change of a function. It is defined as:</p>
+                                <div
+                                    style="background: var(--bg-dark); padding: 10px; border-radius: 4px; margin-bottom: 1.5rem; font-family: monospace; color: var(--accent-yellow);">
+                                    f'(x) = lim<sub>h&to;0</sub> [f(x+h) - f(x)] / h
+                                </div>
+
+                                <h4><i class="fas fa-calculator"></i> Common Derivative Rules</h4>
+                                <ul style="list-style-type: none; padding-left: 0; color: var(--text-light);">
+                                    <li style="margin-bottom: 0.5rem;"><strong
+                                            style="color: var(--primary-light);">Power Rule:</strong>
+                                        d/dx(x<sup>n</sup>) = nx<sup>n-1</sup></li>
+                                    <li style="margin-bottom: 0.5rem;"><strong
+                                            style="color: var(--primary-light);">Constant Multiple:</strong> d/dx[cf(x)]
+                                        = c·f'(x)</li>
+                                    <li style="margin-bottom: 0.5rem;"><strong style="color: var(--primary-light);">Sum
+                                            Rule:</strong> d/dx[f(x) + g(x)] = f'(x) + g'(x)</li>
+                                </ul>
+                            </div>
+                        </section>
+
+                        <!-- Animated Diagram Section -->
+                        <section class="module-section">
+                            <h2 class="module-section-title">Interactive Diagram: Understanding Derivatives</h2>
+                            <p class="module-section-description">This animated diagram illustrates how the derivative
+                                represents the slope of a tangent line at any point on a curve.</p>
+
+                            <div class="diagram-container">
+                                <div class="diagram">
+                                    <!-- X-axis -->
+                                    <div class="axis x-axis"></div>
+
+                                    <!-- Y-axis -->
+                                    <div class="axis y-axis"></div>
+
+                                    <!-- Curve -->
+                                    <div class="curve"></div>
+
+                                    <!-- Tangent line that animates -->
+                                    <div class="tangent-line"></div>
+
+                                    <!-- Moving point on curve -->
+                                    <div class="moving-point"></div>
+
+                                    <!-- Point label -->
+                                    <div class="point-label">(x, f(x))</div>
+
+                                    <!-- Slope value display -->
+                                    <div class="slope-display">Slope = f'(x)</div>
+                                </div>
+
+                                <div class="diagram-controls">
+                                    <div class="control-info">
+                                        <p><i class="fas fa-play"></i> The animation shows how the tangent slope changes
+                                            as the point moves along the curve.</p>
+                                    </div>
+                                    <div class="diagram-legend">
+                                        <div class="legend-item"><span class="legend-color curve-color"></span> Function
+                                            f(x)</div>
+                                        <div class="legend-item"><span class="legend-color tangent-color"></span>
+                                            Tangent Line</div>
+                                        <div class="legend-item"><span class="legend-color point-color"></span> Point on
+                                            Curve</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Audio Section -->
+                        <section class="module-section">
+                            <h2 class="module-section-title">Audio Explanation: Practical Applications</h2>
+                            <p class="module-section-description">Listen to this audio explanation of how derivatives
+                                are used in real-world applications like physics and economics.</p>
+
+                            <div class="audio-container">
+                                <div class="audio-player">
+                                    <div class="audio-info">
+                                        <i class="fas fa-headphones"></i>
+                                        <div>
+                                            <h3>Derivatives in Real World</h3>
+                                            <p>Duration: 4:32 | File size: 3.2 MB</p>
+                                        </div>
+                                    </div>
+                                    <audio controls class="lesson-audio">
+                                        <!-- Using a sample audio file -->
+                                        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
+                                            type="audio/mp3">
+                                        Your browser does not support the audio element. Please consider upgrading your
+                                        browser.
+                                    </audio>
+                                    <div class="audio-transcript">
+                                        <h4><i class="fas fa-file-alt"></i> Transcript Preview</h4>
+                                        <p>Derivatives are fundamental in physics for calculating velocity and
+                                            acceleration. In economics, they help determine marginal cost and revenue.
+                                            The derivative represents the rate of change, which is a powerful concept
+                                            across disciplines...</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Quiz Section -->
+                        <section class="module-section">
+                            <h2 class="module-section-title">Knowledge Check: Limits and Derivatives</h2>
+                            <p class="module-section-description">Test your understanding with this multiple-choice
+                                quiz. Select the best answer for each question.</p>
+
+                            <div class="quiz-container">
+                                <form class="quiz-form">
+                                    <!-- Question 1 -->
+                                    <div class="quiz-question">
+                                        <h3 class="question-title">1. What is the limit of f(x) = (x² - 1)/(x - 1) as x
+                                            approaches 1?</h3>
+                                        <div class="quiz-options">
+                                            <label class="option">
+                                                <input type="radio" name="q1" value="a">
+                                                <span class="option-text">A. 0</span>
+                                            </label>
+                                            <label class="option">
+                                                <input type="radio" name="q1" value="b">
+                                                <span class="option-text">B. 1</span>
+                                            </label>
+                                            <label class="option">
+                                                <input type="radio" name="q1" value="c">
+                                                <span class="option-text">C. 2</span>
+                                            </label>
+                                            <label class="option">
+                                                <input type="radio" name="q1" value="d">
+                                                <span class="option-text">D. Does not exist</span>
+                                            </label>
+                                        </div>
+                                        <div class="quiz-hint">
+                                            <button type="button" class="hint-toggle">Show Hint</button>
+                                            <div class="hint-content">
+                                                <p><strong>Hint:</strong> Factor the numerator and simplify the
+                                                    expression before taking the limit.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Question 2 -->
+                                    <div class="quiz-question">
+                                        <h3 class="question-title">2. Which of the following represents the derivative
+                                            of a function f(x) at point x=a?</h3>
+                                        <div class="quiz-options">
+                                            <label class="option">
+                                                <input type="radio" name="q2" value="a">
+                                                <span class="option-text">A. f(a)</span>
+                                            </label>
+                                            <label class="option">
+                                                <input type="radio" name="q2" value="b">
+                                                <span class="option-text">B. lim<sub>h→0</sub> [f(a+h) - f(a)]/h</span>
+                                            </label>
+                                            <label class="option">
+                                                <input type="radio" name="q2" value="c">
+                                                <span class="option-text">C. f(a+h) - f(a)</span>
+                                            </label>
+                                            <label class="option">
+                                                <input type="radio" name="q2" value="d">
+                                                <span class="option-text">D. ∫ f(x) dx from 0 to a</span>
+                                            </label>
+                                        </div>
+                                        <div class="quiz-hint">
+                                            <button type="button" class="hint-toggle">Show Hint</button>
+                                            <div class="hint-content">
+                                                <p><strong>Hint:</strong> Remember the formal definition of a derivative
+                                                    using limits.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Question 3 -->
+                                    <div class="quiz-question">
+                                        <h3 class="question-title">3. If f(x) = 3x² + 2x - 5, what is f'(x)?</h3>
+                                        <div class="quiz-options">
+                                            <label class="option">
+                                                <input type="radio" name="q3" value="a">
+                                                <span class="option-text">A. 3x + 2</span>
+                                            </label>
+                                            <label class="option">
+                                                <input type="radio" name="q3" value="b">
+                                                <span class="option-text">B. 6x + 2</span>
+                                            </label>
+                                            <label class="option">
+                                                <input type="radio" name="q3" value="c">
+                                                <span class="option-text">C. 6x</span>
+                                            </label>
+                                            <label class="option">
+                                                <input type="radio" name="q3" value="d">
+                                                <span class="option-text">D. 3x² + 2</span>
+                                            </label>
+                                        </div>
+                                        <div class="quiz-hint">
+                                            <button type="button" class="hint-toggle">Show Hint</button>
+                                            <div class="hint-content">
+                                                <p><strong>Hint:</strong> Apply the power rule for derivatives: d/dx[xⁿ]
+                                                    = n·xⁿ⁻¹</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Question 4 -->
+                                    <div class="quiz-question">
+                                        <h3 class="question-title">4. What does the derivative represent geometrically?
+                                        </h3>
+                                        <div class="quiz-options">
+                                            <label class="option">
+                                                <input type="radio" name="q4" value="a">
+                                                <span class="option-text">A. The area under the curve</span>
+                                            </label>
+                                            <label class="option">
+                                                <input type="radio" name="q4" value="b">
+                                                <span class="option-text">B. The y-intercept of the function</span>
+                                            </label>
+                                            <label class="option">
+                                                <input type="radio" name="q4" value="c">
+                                                <span class="option-text">C. The slope of the tangent line</span>
+                                            </label>
+                                            <label class="option">
+                                                <input type="radio" name="q4" value="d">
+                                                <span class="option-text">D. The maximum value of the function</span>
+                                            </label>
+                                        </div>
+                                        <div class="quiz-hint">
+                                            <button type="button" class="hint-toggle">Show Hint</button>
+                                            <div class="hint-content">
+                                                <p><strong>Hint:</strong> Think about what you visualized in the
+                                                    animated diagram earlier.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Quiz Submission -->
+                                    <div class="quiz-submit">
+                                        <button type="button" class="btn btn-primary">Submit Quiz</button>
+                                        <p class="quiz-note"><i class="fas fa-info-circle"></i> This is a static
+                                            demonstration. In a full application, your answers would be checked
+                                            automatically.</p>
+                                    </div>
+                                </form>
+                            </div>
+                        </section>
+                    </div>
+
+                    <!-- Sidebar Column -->
+                    <aside class="module-sidebar">
+                        <div class="sidebar-card">
+                            <h3 class="sidebar-title"><i class="fas fa-list-ol"></i> Module Contents</h3>
+                            <ul class="sidebar-menu">
+                                <li class="sidebar-menu-item active"><a href="#">Video: Introduction to Limits</a></li>
+                                <li class="sidebar-menu-item"><a href="#notes">Lecture Notes</a></li>
+                                <li class="sidebar-menu-item"><a href="#">Diagram: Understanding Derivatives</a></li>
+                                <li class="sidebar-menu-item"><a href="#">Audio: Practical Applications</a></li>
+                                <li class="sidebar-menu-item"><a href="#">Quiz: Limits and Derivatives</a></li>
+                                <li class="sidebar-menu-item"><a href="#">Additional Resources</a></li>
+                                <li class="sidebar-menu-item"><a href="#">Download Notes</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="sidebar-card">
+                            <h3 class="sidebar-title"><i class="fas fa-user-graduate"></i> Your Progress</h3>
+                            <div class="progress-container">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 60%;"></div>
+                                </div>
+                                <p class="progress-text">60% Complete</p>
+                            </div>
+                            <div class="progress-items">
+                                <div class="progress-item completed"><i class="fas fa-check-circle"></i> Video Lesson
+                                </div>
+                                <div class="progress-item completed"><i class="fas fa-check-circle"></i> Interactive
+                                    Diagram</div>
+                                <div class="progress-item current"><i class="fas fa-play-circle"></i> Audio Explanation
+                                </div>
+                                <div class="progress-item"><i class="far fa-circle"></i> Knowledge Check</div>
+                            </div>
+                        </div>
+
+                        <div class="sidebar-card">
+                            <h3 class="sidebar-title"><i class="fas fa-lightbulb"></i> Learning Tips</h3>
+                            <ul class="tips-list">
+                                <li><i class="fas fa-check"></i> Watch videos at 1.5x speed for review</li>
+                                <li><i class="fas fa-check"></i> Pause and replay difficult sections</li>
+                                <li><i class="fas fa-check"></i> Take notes while listening to audio</li>
+                                <li><i class="fas fa-check"></i> Use diagrams to visualize concepts</li>
+                                <li><i class="fas fa-check"></i> Attempt quizzes without hints first</li>
+                            </ul>
+                        </div>
+
+                        <div class="sidebar-card">
+                            <h3 class="sidebar-title"><i class="fas fa-share-alt"></i> Share This Module</h3>
+                            <div class="share-buttons">
+                                <a href="#" class="share-button facebook"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#" class="share-button twitter"><i class="fab fa-twitter"></i></a>
+                                <a href="#" class="share-button linkedin"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#" class="share-button link"><i class="fas fa-link"></i></a>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+
+            <!-- Next Module Section -->
+            <section class="next-module">
+                <div class="container">
+                    <h2 class="next-module-title">Continue Your Learning Journey</h2>
+                    <p class="next-module-subtitle">Mastered limits and derivatives? Move on to the next topic.</p>
+                    <div class="next-module-card">
+                        <div class="next-module-info">
+                            <h3>Integrals and Applications</h3>
+                            <p>Learn about integration techniques and how to apply them to calculate areas, volumes, and
+                                other quantities.</p>
+                            <a href="#module-demo" class="btn btn-primary">Next Module <i
+                                    class="fas fa-arrow-right"></i></a>
+                        </div>
+                        <div class="next-module-image">
+                            <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+                                alt="Integration concepts showing area under curve">
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">How SmartStudy Hub Works</h2>
+                    <p class="section-subtitle">Our multimedia approach enhances learning through multiple formats.</p>
+                </div>
+
+                <div class="features-grid">
+                    <div class="feature">
+                        <div class="feature-icon">
+                            <i class="fas fa-play-circle"></i>
+                        </div>
+                        <h3 class="feature-title">Video Lessons</h3>
+                        <p class="feature-description">Clear, concise video explanations of complex topics with visual
+                            aids.</p>
+                    </div>
+
+                    <div class="feature">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <h3 class="feature-title">Animated Diagrams</h3>
+                        <p class="feature-description">Interactive diagrams that visualize processes and relationships.
+                        </p>
+                    </div>
+
+                    <div class="feature">
+                        <div class="feature-icon">
+                            <i class="fas fa-headphones"></i>
+                        </div>
+                        <h3 class="feature-title">Audio Explanations</h3>
+                        <p class="feature-description">Listen to explanations for reinforcement and accessibility.</p>
+                    </div>
+
+                    <div class="feature">
+                        <div class="feature-icon">
+                            <i class="fas fa-question-circle"></i>
+                        </div>
+                        <h3 class="feature-title">Interactive Quizzes</h3>
+                        <p class="feature-description">Test your understanding with quizzes and get immediate feedback.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Login Modal -->
+    <div class="modal-overlay" id="login-modal">
+        <div class="login-card">
+            <button class="modal-close" id="close-login"><i class="fas fa-times"></i></button>
+            <div class="login-header">
+                <h2 class="login-title">Welcome Back</h2>
+                <p style="color: var(--text-light);">Login to continue your learning journey</p>
+            </div>
+            <form class="login-form">
+                <div class="form-group">
+                    <label for="login-email" class="form-label">Email Address</label>
+                    <input type="email" id="login-email" class="form-input" placeholder="you@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password" class="form-label">Password</label>
+                    <input type="password" id="login-password" class="form-input" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn btn-primary login-submit">Log In</button>
+            </form>
+            <div class="login-footer">
+                <p>Don't have an account? <a href="#" id="open-signup">Sign up</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sign Up Modal -->
+    <div class="modal-overlay" id="signup-modal">
+        <div class="login-card">
+            <button class="modal-close" id="close-signup"><i class="fas fa-times"></i></button>
+            <div class="login-header">
+                <h2 class="login-title">Join the Hub</h2>
+                <p style="color: var(--text-light);">Create your account to start learning</p>
+            </div>
+            <form class="signup-form login-form">
+                <div class="form-group">
+                    <label for="signup-name" class="form-label">Full Name</label>
+                    <input type="text" id="signup-name" class="form-input" placeholder="John Doe" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-email" class="form-label">Email Address</label>
+                    <input type="email" id="signup-email" class="form-input" placeholder="you@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-password" class="form-label">Password</label>
+                    <input type="password" id="signup-password" class="form-input" placeholder="••••••••" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-confirm" class="form-label">Confirm Password</label>
+                    <input type="password" id="signup-confirm" class="form-input" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn btn-primary login-submit">Sign Up</button>
+            </form>
+            <div class="login-footer">
+                <p>Already have an account? <a href="#" id="open-login">Log in</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="contact" class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <a href="#home" class="logo footer-logo">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span class="logo-text">SmartStudy<span class="logo-highlight">Hub</span></span>
+                    </a>
+                    <p class="footer-description">Interactive multimedia learning platform designed to enhance
+                        understanding and retention of complex subjects.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3 class="footer-title">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#modules">Modules</a></li>
+                        <li><a href="#module-demo">Sample Module</a></li>
+                        <li><a href="#about">About</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3 class="footer-title">Contact Us</h3>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-envelope"></i>SmartStudy Hub@gmail.com </li>
+                        <li><i class="fas fa-phone"></i> +94 752930274</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Colombo </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 SmartStudy Hub. All rights reserved. Designed for educational purposes.</p>
+            </div>
+        </div>
+    </footer>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // ====== MOBILE NAVIGATION ======
+            const navToggle = document.getElementById('nav-toggle');
+            const navLinks = document.querySelectorAll('.mobile-nav-link');
+            const mobileNav = document.querySelector('.mobile-nav');
+
+            // Close mobile menu when a link is clicked
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    navToggle.checked = false;
+                });
+            });
+
+            // Close mobile menu when clicking outside
+            mobileNav.addEventListener('click', (e) => {
+                if (e.target === mobileNav) {
+                    navToggle.checked = false;
+                }
+            });
+
+            // ====== HEADER SCROLL EFFECT ======
+            const header = document.querySelector('.header');
+
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 20) {
+                    header.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.15)';
+                } else {
+                    header.style.boxShadow = '0 2px 10px rgba(223, 218, 218, 0.1)';
+                }
+            });
+
+            // ====== QUIZ FUNCTIONALITY ======
+            const quizForm = document.querySelector('.quiz-form');
+            const submitBtn = document.querySelector('.quiz-submit .btn');
+
+            // Correct answers key
+            const correctAnswers = {
+                q1: 'c', // Limit is 2
+                q2: 'b', // Definition of derivative
+                q3: 'b', // 6x + 2
+                q4: 'c'  // Slope of tangent line
+            };
+
+            // Hint Toggles
+            const hintToggles = document.querySelectorAll('.hint-toggle');
+
+            hintToggles.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const content = btn.nextElementSibling;
+                    const isVisible = content.style.maxHeight;
+
+                    if (isVisible) {
+                        content.style.maxHeight = null;
+                        btn.textContent = 'Show Hint';
+                    } else {
+                        content.style.maxHeight = content.scrollHeight + "px";
+                        btn.textContent = 'Hide Hint';
+                    }
+                });
+            });
+
+            // Quiz Submission
+            if (submitBtn) {
+                submitBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    let score = 0;
+                    let total = Object.keys(correctAnswers).length;
+
+                    // Clear previous results
+                    const existingResult = document.querySelector('.quiz-result');
+                    if (existingResult) existingResult.remove();
+
+                    // Check answers
+                    for (const [question, answer] of Object.entries(correctAnswers)) {
+                        const selectedOption = quizForm.querySelector(`input[name="${question}"]:checked`);
+                        const questionContainer = quizForm.querySelector(`input[name="${question}"]`).closest('.quiz-question');
+
+                        // Reset previous styling
+                        questionContainer.style.borderLeft = "none";
+                        questionContainer.style.paddingLeft = "0";
+
+                        if (selectedOption) {
+                            if (selectedOption.value === answer) {
+                                score++;
+                                // Highlight correct
+                                questionContainer.style.borderLeft = "4px solid var(--secondary-color)";
+                                questionContainer.style.paddingLeft = "15px";
+                            } else {
+                                // Highlight incorrect
+                                questionContainer.style.borderLeft = "4px solid #ef4444";
+                                questionContainer.style.paddingLeft = "15px";
+                            }
+                        }
+                    }
+
+                    // Create Result Notification
+                    const resultDiv = document.createElement('div');
+                    resultDiv.className = 'quiz-result';
+                    resultDiv.style.marginTop = '20px';
+                    resultDiv.style.padding = '15px';
+                    resultDiv.style.borderRadius = '8px';
+                    resultDiv.style.textAlign = 'center';
+                    resultDiv.style.fontWeight = 'bold';
+                    resultDiv.style.animation = 'fadeIn 0.5s ease';
+
+                    if (score === total) {
+                        resultDiv.style.backgroundColor = '#d1fae5';
+                        resultDiv.style.color = '#065f46';
+                        resultDiv.innerHTML = `<i class="fas fa-trophy"></i> Perfect Score! You got ${score}/${total} correct.`;
+
+                        // Update Progress Bar to 100% on success
+                        updateProgress(100);
+                    } else {
+                        resultDiv.style.backgroundColor = '#fee2e2';
+                        resultDiv.style.color = '#991b1b';
+                        resultDiv.innerHTML = `<i class="fas fa-exclamation-circle"></i> You scored ${score}/${total}. Review the incorrect answers and try again.`;
+                    }
+
+                    submitBtn.parentElement.appendChild(resultDiv);
+                });
+            }
+
+            // ====== PROGRESS TRACKING ======
+            function updateProgress(percent) {
+                const progressBar = document.querySelector('.progress-fill');
+                const progressText = document.querySelector('.progress-text');
+                const quizItem = document.querySelector('.progress-item:last-child');
+
+                if (progressBar && progressText) {
+                    progressBar.style.width = `${percent}%`;
+                    progressText.textContent = `${percent}% Complete`;
+
+                    if (percent === 100) {
+                        if (quizItem) {
+                            quizItem.classList.add('completed');
+                            quizItem.innerHTML = '<i class="fas fa-check-circle"></i> Knowledge Check Passed';
+                        }
+                    }
+                }
+            }
+
+            // ====== SMOOTH SCROLL OFFSET ======
+            // Correct for fixed header when clicking anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        const headerOffset = 80;
+                        const elementPosition = targetElement.getBoundingClientRect().top;
+                        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                        window.scrollTo({
+                            top: offsetPosition,
+                            behavior: "smooth"
+                        });
+                    }
+                });
+            });
+
+            // Add simple animation styles for JS-injected elements
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes fadeIn {
+                    from { opacity: 0; transform: translateY(10px); }
+                    to { opacity: 1; transform: translateY(0); }
+                }
+            `;
+            document.head.appendChild(style);
+            // ====== LOGIN & SIGNUP MODAL FUNCTIONALITY ======
+            const loginModal = document.getElementById('login-modal');
+            const signupModal = document.getElementById('signup-modal');
+
+            const loginBtns = document.querySelectorAll('.btn-login');
+            const signupBtns = document.querySelectorAll('.btn-signup');
+
+            const closeLoginBtn = document.getElementById('close-login');
+            const closeSignupBtn = document.getElementById('close-signup');
+
+            const openSignupLink = document.getElementById('open-signup');
+            const openLoginLink = document.getElementById('open-login');
+
+            console.log("Auth Script Loaded for Login & Signup");
+
+            function transformModal(modal) {
+                if (modal) {
+                    modal.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                }
+            }
+
+            function closeModal(modal) {
+                if (modal) {
+                    modal.classList.remove('active');
+                    setTimeout(() => {
+                        if (!document.querySelector('.modal-overlay.active')) {
+                            document.body.style.overflow = '';
+                        }
+                    }, 50);
+                }
+            }
+
+            // Open Login
+            loginBtns.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    closeModal(signupModal);
+                    transformModal(loginModal);
+                });
+            });
+
+            // Open Signup from Nav
+            signupBtns.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    closeModal(loginModal);
+                    transformModal(signupModal);
+                });
+            });
+
+            // Switch to Signup
+            if (openSignupLink) {
+                openSignupLink.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    closeModal(loginModal);
+                    setTimeout(() => transformModal(signupModal), 300);
+                });
+            }
+
+            // Switch to Login
+            if (openLoginLink) {
+                openLoginLink.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    closeModal(signupModal);
+                    setTimeout(() => transformModal(loginModal), 300);
+                });
+            }
+
+            // Close buttons
+            if (closeLoginBtn) closeLoginBtn.addEventListener('click', () => closeModal(loginModal));
+            if (closeSignupBtn) closeSignupBtn.addEventListener('click', () => closeModal(signupModal));
+
+            // Click outside
+            window.addEventListener('click', (e) => {
+                if (e.target === loginModal) closeModal(loginModal);
+                if (e.target === signupModal) closeModal(signupModal);
+            });
+
+            // Login Submission
+            const loginForm = document.querySelector('.login-form');
+            if (loginForm && !loginForm.classList.contains('signup-form')) {
+                loginForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const emailInput = document.getElementById('login-email');
+                    const btn = loginForm.querySelector('.login-submit');
+                    const originalText = btn.innerHTML;
+
+                    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Logging in...';
+                    btn.style.opacity = '0.8';
+                    btn.style.pointerEvents = 'none';
+
+                    setTimeout(() => {
+                        btn.innerHTML = originalText;
+                        btn.style.opacity = '1';
+                        btn.style.pointerEvents = 'auto';
+                        alert(`Successfully logged in as ${emailInput.value}!`);
+                        closeModal(loginModal);
+
+                        // Update UI
+                        const allAuthBtns = document.querySelectorAll('.btn-login, .btn-signup');
+                        allAuthBtns.forEach(b => b.style.display = 'none');
+                    }, 1500);
+                });
+            }
+
+            // Signup Submission
+            const signupForm = document.querySelector('.signup-form');
+            if (signupForm) {
+                signupForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const nameInput = document.getElementById('signup-name');
+                    const pass = document.getElementById('signup-password').value;
+                    const confirm = document.getElementById('signup-confirm').value;
+                    const btn = signupForm.querySelector('.login-submit');
+
+                    if (pass !== confirm) {
+                        alert("Passwords do not match!");
+                        return;
+                    }
+
+                    const originalText = btn.innerHTML;
+                    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating Account...';
+                    btn.style.opacity = '0.8';
+                    btn.style.pointerEvents = 'none';
+
+                    setTimeout(() => {
+                        btn.innerHTML = originalText;
+                        btn.style.opacity = '1';
+                        btn.style.pointerEvents = 'auto';
+                        alert(`Welcome to SmartStudy Hub, ${nameInput.value}! Your account has been created.`);
+                        closeModal(signupModal);
+
+                        // Update UI
+                        const allAuthBtns = document.querySelectorAll('.btn-login, .btn-signup');
+                        allAuthBtns.forEach(b => b.style.display = 'none');
+                    }, 1500);
+                });
+            }
+
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classical Mechanics | SmartStudy Hub</title>
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+    <style>
+        /* ====== Style matches calculus.html for consistency ====== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #8B5CF6;
+            --primary-dark: #7C3AED;
+            --primary-light: #A78BFA;
+            --accent-yellow: #0891b2;
+            --secondary-color: #06B6D4;
+            --secondary-dark: #0891B2;
+            --accent-color: #EC4899;
+            --text-color: #F9FAFB;
+            --text-light: #D1D5DB;
+            --text-lighter: #9CA3AF;
+            --bg-color: #0F111A;
+            --bg-light: #1F2937;
+            --bg-dark: #111827;
+            --card-bg: rgba(30, 32, 45, 0.95);
+            --border-color: #374151;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --radius: 8px;
+            --radius-lg: 12px;
+            --transition: all 0.3s ease;
+            --font-primary: 'Inter', sans-serif;
+            --font-heading: 'Poppins', sans-serif;
+        }
+
+        .logo-img {
+            height: 35px;
+            width: auto;
+            margin-right: 10px;
+            border-radius: 4px;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: var(--font-heading);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, #8B5CF6 0%, #06B6D4 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.1);
+        }
+
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: var(--bg-color);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .navbar {
+            padding: 1rem 0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-yellow);
+        }
+
+        .logo i {
+            margin-right: 10px;
+            font-size: 1.8rem;
+        }
+
+        .logo-highlight {
+            color: var(--primary-color);
+        }
+
+        .btn-back {
+            background: linear-gradient(90deg, #A855F7 0%, #3B82F6 100%);
+            color: white;
+            padding: 10px 24px;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .breadcrumb {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+
+        .breadcrumb a {
+            color: var(--primary-color);
+        }
+
+        .breadcrumb i {
+            margin: 0 0.5rem;
+            font-size: 0.7rem;
+        }
+
+        .module-section {
+            background-color: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .video-container {
+            width: 100%;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+        }
+
+        .lesson-video {
+            width: 100%;
+            height: auto;
+        }
+
+        .audio-transcript {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 1.5rem;
+            border-radius: var(--radius-lg);
+        }
+
+        .quiz-question {
+            padding: 1.5rem;
+            background-color: var(--bg-dark);
+            border-radius: var(--radius-lg);
+            margin-bottom: 1rem;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius);
+            cursor: pointer;
+            margin-bottom: 0.5rem;
+        }
+
+        .option:hover {
+            background-color: rgba(139, 92, 246, 0.1);
+        }
+
+        .hint-toggle {
+            background: rgba(6, 182, 212, 0.1);
+            color: var(--secondary-color);
+            border: 1px solid var(--secondary-color);
+            padding: 8px 16px;
+            border-radius: var(--radius);
+            cursor: pointer;
+        }
+
+        .hint-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .footer {
+            background-color: var(--bg-dark);
+            padding: 2rem 0;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* Mobile Navigation Styles */
+        .nav-toggle {
+            display: none;
+        }
+
+        .nav-toggle-label {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            width: 70px;
+            height: 40px;
+            background-color: #350c94;
+            border-radius: 25px;
+            cursor: pointer;
+            position: relative;
+            z-index: 101;
+            transition: var(--transition);
+        }
+
+        .nav-toggle-label .bars {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .nav-toggle-label span {
+            display: block;
+            width: 28px;
+            height: 4px;
+            background-color: #450a0a;
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--bg-color);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            padding: 80px 20px 40px;
+            overflow-y: auto;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s;
+        }
+
+        .mobile-nav-menu {
+            list-style: none;
+        }
+
+        .mobile-nav-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .mobile-nav-link {
+            display: block;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-color);
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border-color);
+            text-decoration: none;
+        }
+
+        .mobile-nav-link:hover {
+            color: var(--primary-color);
+        }
+
+        @media (max-width: 768px) {
+            .btn-back {
+                display: none;
+            }
+
+            .nav-toggle-label {
+                display: flex;
+            }
+
+            .nav-toggle:checked~.mobile-nav {
+                opacity: 1;
+                visibility: visible;
+                display: block;
+            }
+
+            .nav-toggle:checked~.nav-toggle-label span:nth-child(1) {
+                transform: translateY(5px) rotate(45deg);
+            }
+
+            .nav-toggle:checked~.nav-toggle-label span:nth-child(2) {
+                transform: translateY(-5px) rotate(-45deg);
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="container nav-container">
+                <a href="SmartStudy Hub.HTML" class="logo">
+                    <img src="smartstudy_logo.png" alt="Logo" class="logo-img">
+                    <span class="logo-text">SmartStudy<span class="logo-highlight">Hub</span></span>
+                </a>
+                <a href="SmartStudy Hub.HTML" class="btn-back">Back to Home</a>
+
+                <!-- Mobile Navigation Toggle -->
+                <input type="checkbox" id="nav-toggle" class="nav-toggle">
+                <label for="nav-toggle" class="nav-toggle-label">
+                    <div class="bars">
+                        <span></span>
+                        <span></span>
+                    </div>
+                </label>
+
+                <!-- Mobile Navigation Menu -->
+                <div class="mobile-nav">
+                    <ul class="mobile-nav-menu">
+                        <li class="mobile-nav-item"><a href="SmartStudy Hub.HTML#home" class="mobile-nav-link">Home</a>
+                        </li>
+                        <li class="mobile-nav-item"><a href="SmartStudy Hub.HTML#modules"
+                                class="mobile-nav-link">Modules</a></li>
+                        <li class="mobile-nav-item"><a href="SmartStudy Hub.HTML#about"
+                                class="mobile-nav-link">About</a></li>
+                        <li class="mobile-nav-item"><a href="SmartStudy Hub.HTML#contact"
+                                class="mobile-nav-link">Contact</a></li>
+                        <li class="mobile-nav-item"><a href="SmartStudy Hub.HTML" class="mobile-nav-link"
+                                style="color: var(--primary-color);">Back to Hub</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container" style="margin-top: 2rem;">
+            <div class="breadcrumb">
+                <a href="SmartStudy Hub.HTML">Home</a> >
+                <a href="SmartStudy Hub.HTML#modules">Modules</a> >
+                <span>Classical Mechanics</span>
+            </div>
+            <h1 class="module-title">Classical Mechanics</h1>
+            <p style="color: var(--text-light); margin-bottom: 3rem;">Understand Newton's laws, motion, and energy
+                conservation.</p>
+
+            <section class="module-section">
+                <h2>Video Lesson: Newton's Three Laws of Motion</h2>
+                <div class="video-container">
+                    <video class="lesson-video" controls
+                        poster="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=1000&q=80">
+                        <source
+                            src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4"
+                            type="video/mp4">
+                    </video>
+                </div>
+            </section>
+
+            <section class="module-section">
+                <h2>Lecture Notes: Motion and Force</h2>
+                <div class="audio-transcript">
+                    <h4><i class="fas fa-book-open"></i> Newton's First Law (Inertia)</h4>
+                    <p>An object at rest stays at rest, and an object in motion stays in motion unless acted upon by an
+                        external force.</p>
+                    <h4><i class="fas fa-rocket"></i> Newton's Second Law</h4>
+                    <p>The acceleration of an object is directly proportional to the net force acting on it and
+                        inversely proportional to its mass.</p>
+                    <div
+                        style="background: var(--bg-dark); padding: 10px; border-radius: 4px; font-family: monospace; color: var(--accent-yellow);">
+                        F = ma</div>
+                </div>
+            </section>
+
+            <section class="module-section">
+                <h2>Knowledge Check: Physics</h2>
+                <form id="quiz-form">
+                    <div class="quiz-question">
+                        <p class="question-title">1. What is the unit of Force in SI?</p>
+                        <div class="quiz-options">
+                            <label class="option"><input type="radio" name="p1" value="a"> <span>A. Joule</span></label>
+                            <label class="option"><input type="radio" name="p1" value="b"> <span>B. Watt</span></label>
+                            <label class="option"><input type="radio" name="p1" value="c"> <span>C.
+                                    Newton</span></label>
+                        </div>
+                    </div>
+                    <div class="quiz-question">
+                        <p class="question-title">2. Acceleration is defined as change in _____ over time.</p>
+                        <div class="quiz-options">
+                            <label class="option"><input type="radio" name="p2" value="a"> <span>A.
+                                    Velocity</span></label>
+                            <label class="option"><input type="radio" name="p2" value="b"> <span>B.
+                                    Position</span></label>
+                            <label class="option"><input type="radio" name="p2" value="c"> <span>C. Mass</span></label>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Submit Quiz</button>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 SmartStudy Hub. All rights reserved.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const quizForm = document.getElementById('quiz-form');
+            quizForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('Quiz submitted! (Simulation)');
+            });
+        });
+    </script>
+</body>
+
+</html>

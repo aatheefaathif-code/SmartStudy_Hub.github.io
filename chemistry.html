@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organic Chemistry | SmartStudy Hub</title>
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #8B5CF6;
+            --bg-color: #0F111A;
+            --card-bg: rgba(30, 32, 45, 0.95);
+            --text-color: #F9FAFB;
+            --text-light: #D1D5DB;
+            --accent-yellow: #0891b2;
+            --radius-lg: 12px;
+        }
+
+        .logo-img {
+            height: 35px;
+            width: auto;
+            margin-right: 10px;
+            border-radius: 4px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        body {
+            font-family: sans-serif;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header {
+            background-color: var(--bg-color);
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-yellow);
+            text-decoration: none;
+        }
+
+        .btn-back {
+            background: linear-gradient(90deg, #A855F7 0%, #3B82F6 100%);
+            color: white;
+            padding: 10px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+        }
+
+        .module-section {
+            background-color: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .video-container {
+            width: 100%;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+        }
+
+        .lesson-video {
+            width: 100%;
+            height: auto;
+        }
+
+        .footer {
+            padding: 2rem 0;
+            text-align: center;
+            border-top: 1px solid #374151;
+        }
+
+        /* Mobile Navigation Styles */
+        .nav-toggle {
+            display: none;
+        }
+
+        .nav-toggle-label {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            width: 70px;
+            height: 40px;
+            background-color: #350c94;
+            border-radius: 25px;
+            cursor: pointer;
+            position: relative;
+            z-index: 101;
+            transition: var(--transition);
+        }
+
+        .nav-toggle-label .bars {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .nav-toggle-label span {
+            display: block;
+            width: 28px;
+            height: 4px;
+            background-color: #450a0a;
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--bg-color);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            padding: 80px 20px 40px;
+            overflow-y: auto;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s;
+        }
+
+        .mobile-nav-menu {
+            list-style: none;
+        }
+
+        .mobile-nav-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .mobile-nav-link {
+            display: block;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-color);
+            padding: 10px 0;
+            border-bottom: 1px solid #374151;
+            text-decoration: none;
+        }
+
+        .mobile-nav-link:hover {
+            color: var(--primary-color);
+        }
+
+        @media (max-width: 768px) {
+            .btn-back {
+                display: none;
+            }
+
+            .nav-toggle-label {
+                display: flex;
+            }
+
+            .nav-toggle:checked~.mobile-nav {
+                opacity: 1;
+                visibility: visible;
+                display: block;
+            }
+
+            .nav-toggle:checked~.nav-toggle-label span:nth-child(1) {
+                transform: translateY(5px) rotate(45deg);
+            }
+
+            .nav-toggle:checked~.nav-toggle-label span:nth-child(2) {
+                transform: translateY(-5px) rotate(-45deg);
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <header class="header">
+        <div class="container nav-container">
+            <a href="SmartStudy Hub.HTML" class="logo">
+                <img src="smartstudy_logo.png" alt="Logo" class="logo-img">
+                SmartStudyHub
+            </a>
+            <a href="SmartStudy Hub.HTML" class="btn-back">Back to Home</a>
+
+            <!-- Mobile Navigation Toggle -->
+            <input type="checkbox" id="nav-toggle" class="nav-toggle">
+            <label for="nav-toggle" class="nav-toggle-label">
+                <div class="bars">
+                    <span></span>
+                    <span></span>
+                </div>
+            </label>
+
+            <!-- Mobile Navigation Menu -->
+            <div class="mobile-nav">
+                <ul class="mobile-nav-menu">
+                    <li class="mobile-nav-item"><a href="SmartStudy Hub.HTML#home" class="mobile-nav-link">Home</a></li>
+                    <li class="mobile-nav-item"><a href="SmartStudy Hub.HTML#modules"
+                            class="mobile-nav-link">Modules</a></li>
+                    <li class="mobile-nav-item"><a href="SmartStudy Hub.HTML#about" class="mobile-nav-link">About</a>
+                    </li>
+                    <li class="mobile-nav-item"><a href="SmartStudy Hub.HTML#contact"
+                            class="mobile-nav-link">Contact</a></li>
+                    <li class="mobile-nav-item"><a href="SmartStudy Hub.HTML" class="mobile-nav-link"
+                            style="color: var(--primary-color);">Back to Hub</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <h1 style="margin-top: 2rem;">Organic Chemistry</h1>
+        <p style="color: var(--text-light);">Learn about hydrocarbons, functional groups, and reaction mechanisms.</p>
+
+        <section class="module-section">
+            <h2>Video Lesson: Introduction to Hydrocarbons</h2>
+            <div class="video-container">
+                <video class="lesson-video" controls
+                    poster="https://images.unsplash.com/photo-1616401784845-180882ba9ba8?auto=format&fit=crop&w=1000&q=80">
+                    <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4"
+                        type="video/mp4">
+                </video>
+            </div>
+        </section>
+
+        <section class="module-section">
+            <h2>Lecture Notes: Functional Groups</h2>
+            <ul>
+                <li><strong>Alkanes:</strong> Single-bonded hydrocarbons (C-C).</li>
+                <li><strong>Alcohols:</strong> Contain the -OH group.</li>
+                <li><strong>Carboxylic Acids:</strong> Contain the -COOH group.</li>
+            </ul>
+        </section>
+
+        <section class="module-section">
+            <h2>Knowledge Check: Chemistry</h2>
+            <p>1. What is the functional group of an alcohol?</p>
+            <label><input type="radio" name="c1" value="a"> -CHO</label><br>
+            <label><input type="radio" name="c1" value="b"> -OH</label><br>
+            <button class="btn"
+                style="background: var(--primary-color); color: white; margin-top: 1rem; padding: 10px 20px; border-radius: 20px;">Check
+                Answer</button>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 SmartStudy Hub</p>
+    </footer>
+</body>
+
+</html>

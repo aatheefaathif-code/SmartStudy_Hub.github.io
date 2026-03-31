@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Calculus | SmartStudy Hub</title>
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+    <style>
+        /* ====== CSS RESET & BASE STYLES ====== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #8B5CF6;
+            --primary-dark: #7C3AED;
+            --primary-light: #A78BFA;
+            --accent-yellow: #0891b2;
+            --secondary-color: #06B6D4;
+            --secondary-dark: #0891B2;
+            --accent-color: #EC4899;
+            --text-color: #F9FAFB;
+            --text-light: #D1D5DB;
+            --text-lighter: #9CA3AF;
+            --bg-color: #0F111A;
+            --bg-light: #1F2937;
+            --bg-dark: #111827;
+            --card-bg: rgba(30, 32, 45, 0.95);
+            --border-color: #374151;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --radius: 8px;
+            --radius-lg: 12px;
+            --transition: all 0.3s ease;
+            --font-primary: 'Inter', sans-serif;
+            --font-heading: 'Poppins', sans-serif;
+        }
+
+        .logo-img {
+            height: 35px;
+            width: auto;
+            margin-right: 10px;
+            border-radius: 4px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ====== TYPOGRAPHY ====== */
+        h1,
+        h2,
+        h3,
+        h4,
+        h5 {
+            font-family: var(--font-heading);
+            font-weight: 600;
+            line-height: 1.3;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+        }
+
+        h2 {
+            font-size: 2rem;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .highlight {
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* ====== BUTTONS ====== */
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: var(--transition);
+            cursor: pointer;
+            text-align: center;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, #8B5CF6 0%, #06B6D4 100%);
+            color: white;
+            box-shadow: 0 4px 10px rgba(139, 92, 246, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(139, 92, 246, 0.5);
+            filter: brightness(1.1);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-color);
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        /* ====== HEADER & NAVIGATION ====== */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: var(--bg-color);
+            box-shadow: 0 2px 10px rgba(223, 218, 218, 0.1);
+        }
+
+        .navbar {
+            padding: 1rem 0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-yellow);
+        }
+
+        .logo i {
+            color: var(--accent-yellow);
+            margin-right: 10px;
+            font-size: 1.8rem;
+        }
+
+        .logo-highlight {
+            color: var(--primary-color);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            background-color: transparent;
+            color: var(--text-color);
+            padding: 8px 16px;
+            border-radius: 24px;
+            transition: var(--transition);
+            box-shadow: none;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-color);
+        }
+
+        .btn-back {
+            background: linear-gradient(90deg, #A855F7 0%, #3B82F6 100%);
+            color: white;
+            padding: 10px 24px;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-back:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(168, 85, 247, 0.5);
+        }
+
+        /* ====== MODULE CONTENT ====== */
+        .breadcrumb {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+
+        .breadcrumb a {
+            color: var(--primary-color);
+        }
+
+        .breadcrumb i {
+            margin: 0 0.5rem;
+            font-size: 0.7rem;
+        }
+
+        .module-title {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .module-subtitle {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+        }
+
+        .module-section {
+            background-color: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .module-section-title {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .module-section-description {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+        }
+
+        /* ====== VIDEO SECTION ====== */
+        .video-container {
+            position: relative;
+            width: 100%;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .lesson-video {
+            width: 100%;
+            height: auto;
+            border-radius: var(--radius-lg);
+        }
+
+        .video-controls-info {
+            margin-top: 1rem;
+            padding: 1rem;
+            background-color: rgba(139, 92, 246, 0.1);
+            border-left: 4px solid var(--primary-color);
+            border-radius: var(--radius);
+        }
+
+        .video-controls-info i {
+            color: var(--primary-color);
+            margin-right: 0.5rem;
+        }
+
+        /* ====== NOTES SECTION ====== */
+        .audio-transcript {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 1.5rem;
+            border-radius: var(--radius-lg);
+        }
+
+        .audio-transcript h4 {
+            color: var(--primary-light);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .audio-transcript i {
+            color: var(--accent-yellow);
+        }
+
+        /* ====== QUIZ SECTION ====== */
+        .quiz-container {
+            margin-top: 2rem;
+        }
+
+        .quiz-form {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .quiz-question {
+            padding: 1.5rem;
+            background-color: var(--bg-dark);
+            border-radius: var(--radius-lg);
+            transition: var(--transition);
+        }
+
+        .question-title {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: var(--text-color);
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .option:hover {
+            background-color: rgba(139, 92, 246, 0.1);
+        }
+
+        .option input[type="radio"] {
+            margin-right: 12px;
+            cursor: pointer;
+        }
+
+        .option-text {
+            flex: 1;
+            cursor: pointer;
+        }
+
+        .quiz-hint {
+            margin-top: 1rem;
+        }
+
+        .hint-toggle {
+            background: rgba(6, 182, 212, 0.1);
+            color: var(--secondary-color);
+            border: 1px solid var(--secondary-color);
+            padding: 8px 16px;
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .hint-toggle:hover {
+            background: rgba(6, 182, 212, 0.2);
+        }
+
+        .hint-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            margin-top: 0.5rem;
+            padding: 0 1rem;
+        }
+
+        .hint-content p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        .quiz-submit {
+            margin-top: 2rem;
+            text-align: center;
+        }
+
+        .quiz-result {
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            border-radius: var(--radius-lg);
+            text-align: center;
+            font-weight: 600;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ====== FOOTER ====== */
+        .footer {
+            background-color: var(--bg-dark);
+            padding: 3rem 0 1.5rem;
+            margin-top: 4rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: var(--primary-light);
+            margin-bottom: 1rem;
+        }
+
+        .footer-description {
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* ====== RESPONSIVE ====== */
+        /* Mobile Navigation Styles */
+        .nav-toggle {
+            display: none;
+        }
+
+        .nav-toggle-label {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            width: 70px;
+            height: 40px;
+            background-color: #350c94;
+            border-radius: 25px;
+            cursor: pointer;
+            position: relative;
+            z-index: 101;
+            transition: var(--transition);
+        }
+
+        .nav-toggle-label .bars {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .nav-toggle-label span {
+            display: block;
+            width: 28px;
+            height: 4px;
+            background-color: #450a0a;
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--bg-color);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            padding: 80px 20px 40px;
+            overflow-y: auto;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s;
+        }
+
+        .mobile-nav-menu {
+            list-style: none;
+        }
+
+        .mobile-nav-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .mobile-nav-link {
+            display: block;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-color);
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border-color);
+            text-decoration: none;
+        }
+
+        .mobile-nav-link:hover {
+            color: var(--primary-color);
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            h2 {
+                font-size: 1.7rem;
+            }
+
+            .nav-menu {
+                display: none;
+            }
+
+            .module-title {
+                font-size: 2rem;
+            }
+
+            .module-section {
+                padding: 1.5rem;
+            }
+
+            .btn-back {
+                display: none;
+            }
+
+            .nav-toggle-label {
+                display: flex;
+            }
+
+            .nav-toggle:checked~.mobile-nav {
+                opacity: 1;
+                visibility: visible;
+                display: block;
+            }
+
+            .nav-toggle:checked~.nav-toggle-label span:nth-child(1) {
+                transform: translateY(5px) rotate(45deg);
+            }
+
+            .nav-toggle:checked~.nav-toggle-label span:nth-child(2) {
+                transform: translateY(-5px) rotate(-45deg);
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="container nav-container">
+                <a href="SmartStudy Hub.HTML" class="logo">
+                    <img src="smartstudy_logo.png" alt="Logo" class="logo-img">
+                    <span class="logo-text">SmartStudy<span class="logo-highlight">Hub</span></span>
+                </a>
+
+                <a href="SmartStudy Hub.HTML" class="btn-back">
+                    Back to Home
+                </a>
+
+                <!-- Mobile Navigation Toggle -->
+                <input type="checkbox" id="nav-toggle" class="nav-toggle">
+                <label for="nav-toggle" class="nav-toggle-label">
+                    <div class="bars">
+                        <span></span>
+                        <span></span>
+                    </div>
+                </label>
+
+                <!-- Mobile Navigation Menu -->
+                <div class="mobile-nav">
+                    <ul class="mobile-nav-menu">
+                        <li class="mobile-nav-item"><a href="SmartStudy Hub.HTML#home" class="mobile-nav-link">Home</a>
+                        </li>
+                        <li class="mobile-nav-item"><a href="SmartStudy Hub.HTML#modules"
+                                class="mobile-nav-link">Modules</a></li>
+                        <li class="mobile-nav-item"><a href="SmartStudy Hub.HTML#about"
+                                class="mobile-nav-link">About</a></li>
+                        <li class="mobile-nav-item"><a href="SmartStudy Hub.HTML#contact"
+                                class="mobile-nav-link">Contact</a></li>
+                        <li class="mobile-nav-item"><a href="SmartStudy Hub.HTML" class="mobile-nav-link"
+                                style="color: var(--primary-color);">Back to Hub</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Module Header -->
+        <div class="container" style="margin-top: 2rem; margin-bottom: 2rem;">
+            <div class="breadcrumb">
+                <a href="SmartStudy Hub.HTML">Home</a> >
+                <a href="SmartStudy Hub.HTML#modules">Modules</a> >
+                <span>Advanced Calculus</span>
+            </div>
+            <h1 class="module-title">Advanced Calculus</h1>
+            <p class="module-subtitle">Master limits, derivatives, and integrals.</p>
+        </div>
+
+        <!-- Module Content -->
+        <div class="container">
+            <!-- Video Section -->
+            <section class="module-section">
+                <h2 class="module-section-title">Video Lesson: Introduction to Limits</h2>
+                <p class="module-section-description">Watch this video to understand the fundamental concept
+                    of limits in calculus.</p>
+
+                <div class="video-container">
+                    <video class="lesson-video" controls
+                        poster="https://images.unsplash.com/photo-1509228468518-180dd4864904?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80">
+                        <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"
+                            type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <div class="video-controls-info">
+                        <p><i class="fas fa-info-circle"></i> Use the playback controls to pause, rewind, or
+                            adjust the volume.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Lecture Notes Section -->
+            <section class="module-section">
+                <h2 class="module-section-title">Lecture Notes: Key Concepts</h2>
+                <p class="module-section-description">Review the core definitions and formulas covered in
+                    this module.</p>
+
+                <div class="audio-transcript">
+                    <h4><i class="fas fa-book-open"></i> Limits</h4>
+                    <p style="margin-bottom: 1rem;">The limit describes the behavior of a function as its argument
+                        approaches a specific value.</p>
+                    <div
+                        style="background: var(--bg-dark); padding: 10px; border-radius: 4px; margin-bottom: 1.5rem; font-family: monospace; color: var(--accent-yellow);">
+                        lim<sub>x→c</sub> f(x) = L
+                    </div>
+
+                    <h4><i class="fas fa-pencil-ruler"></i> The Derivative</h4>
+                    <p style="margin-bottom: 1rem;">The derivative represents the instantaneous rate of change.</p>
+                    <div
+                        style="background: var(--bg-dark); padding: 10px; border-radius: 4px; margin-bottom: 1.5rem; font-family: monospace; color: var(--accent-yellow);">
+                        f'(x) = lim<sub>h→0</sub> [f(x+h) - f(x)] / h
+                    </div>
+
+                    <h4><i class="fas fa-calculator"></i> Common Derivative Rules</h4>
+                    <ul style="list-style-type: none; padding-left: 0; color: var(--text-light);">
+                        <li style="margin-bottom: 0.5rem;"><strong style="color: var(--primary-light);">Power
+                                Rule:</strong> d/dx(x<sup>n</sup>) = nx<sup>n-1</sup></li>
+                        <li style="margin-bottom: 0.5rem;"><strong style="color: var(--primary-light);">Constant
+                                Multiple:</strong> d/dx[cf(x)] = c·f'(x)</li>
+                        <li style="margin-bottom: 0.5rem;"><strong style="color: var(--primary-light);">Sum
+                                Rule:</strong> d/dx[f(x) + g(x)] = f'(x) + g'(x)</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Quiz Section -->
+            <section class="module-section">
+                <h2 class="module-section-title">Knowledge Check: Calculus</h2>
+                <p class="module-section-description">Test your understanding with this multiple-choice quiz.</p>
+
+                <div class="quiz-container">
+                    <form id="quiz-form" class="quiz-form">
+                        <!-- Question 1 -->
+                        <div class="quiz-question">
+                            <h3 class="question-title">1. What is the limit of f(x) = (x² - 1)/(x - 1) as x approaches
+                                1?</h3>
+                            <div class="quiz-options">
+                                <label class="option">
+                                    <input type="radio" name="q1" value="a">
+                                    <span class="option-text">A. 0</span>
+                                </label>
+                                <label class="option">
+                                    <input type="radio" name="q1" value="b">
+                                    <span class="option-text">B. 1</span>
+                                </label>
+                                <label class="option">
+                                    <input type="radio" name="q1" value="c">
+                                    <span class="option-text">C. 2</span>
+                                </label>
+                                <label class="option">
+                                    <input type="radio" name="q1" value="d">
+                                    <span class="option-text">D. Does not exist</span>
+                                </label>
+                            </div>
+                            <div class="quiz-hint">
+                                <button type="button" class="hint-toggle">Show Hint</button>
+                                <div class="hint-content">
+                                    <p><strong>Hint:</strong> Factor the numerator and simplify.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Question 2 -->
+                        <div class="quiz-question">
+                            <h3 class="question-title">2. Which represents the derivative of f(x) at x=a?</h3>
+                            <div class="quiz-options">
+                                <label class="option">
+                                    <input type="radio" name="q2" value="a">
+                                    <span class="option-text">A. f(a)</span>
+                                </label>
+                                <label class="option">
+                                    <input type="radio" name="q2" value="b">
+                                    <span class="option-text">B. lim [f(a+h)-f(a)]/h</span>
+                                </label>
+                                <label class="option">
+                                    <input type="radio" name="q2" value="c">
+                                    <span class="option-text">C. f(a+h)-f(a)</span>
+                                </label>
+                                <label class="option">
+                                    <input type="radio" name="q2" value="d">
+                                    <span class="option-text">D. ∫ f(x) dx</span>
+                                </label>
+                            </div>
+                            <div class="quiz-hint">
+                                <button type="button" class="hint-toggle">Show Hint</button>
+                                <div class="hint-content">
+                                    <p><strong>Hint:</strong> Definition of derivative.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Question 3 -->
+                        <div class="quiz-question">
+                            <h3 class="question-title">3. If f(x) = 3x² + 2x - 5, what is f'(x)?</h3>
+                            <div class="quiz-options">
+                                <label class="option">
+                                    <input type="radio" name="q3" value="a">
+                                    <span class="option-text">A. 3x + 2</span>
+                                </label>
+                                <label class="option">
+                                    <input type="radio" name="q3" value="b">
+                                    <span class="option-text">B. 6x + 2</span>
+                                </label>
+                                <label class="option">
+                                    <input type="radio" name="q3" value="c">
+                                    <span class="option-text">C. 6x</span>
+                                </label>
+                                <label class="option">
+                                    <input type="radio" name="q3" value="d">
+                                    <span class="option-text">D. 3x² + 2</span>
+                                </label>
+                            </div>
+                            <div class="quiz-hint">
+                                <button type="button" class="hint-toggle">Show Hint</button>
+                                <div class="hint-content">
+                                    <p><strong>Hint:</strong> Power Rule: nx^(n-1)</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Question 4 -->
+                        <div class="quiz-question">
+                            <h3 class="question-title">4. What does the derivative represent geometrically?</h3>
+                            <div class="quiz-options">
+                                <label class="option">
+                                    <input type="radio" name="q4" value="a">
+                                    <span class="option-text">A. Area under curve</span>
+                                </label>
+                                <label class="option">
+                                    <input type="radio" name="q4" value="b">
+                                    <span class="option-text">B. Y-intercept</span>
+                                </label>
+                                <label class="option">
+                                    <input type="radio" name="q4" value="c">
+                                    <span class="option-text">C. Slope of tangent</span>
+                                </label>
+                                <label class="option">
+                                    <input type="radio" name="q4" value="d">
+                                    <span class="option-text">D. Max value</span>
+                                </label>
+                            </div>
+                            <div class="quiz-hint">
+                                <button type="button" class="hint-toggle">Show Hint</button>
+                                <div class="hint-content">
+                                    <p><strong>Hint:</strong> Think about the slope of the function.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quiz Submission -->
+                        <div class="quiz-submit">
+                            <button type="submit" class="btn btn-primary">Submit Quiz</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 SmartStudy Hub. All rights reserved. Designed for educational purposes.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Hint Toggles
+            document.querySelectorAll('.hint-toggle').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const content = btn.nextElementSibling;
+                    const isVisible = content.style.maxHeight;
+                    if (isVisible) {
+                        content.style.maxHeight = null;
+                        btn.textContent = 'Show Hint';
+                    } else {
+                        content.style.maxHeight = content.scrollHeight + "px";
+                        btn.textContent = 'Hide Hint';
+                    }
+                });
+            });
+
+            // Quiz Submission
+            const quizForm = document.getElementById('quiz-form');
+            if (quizForm) {
+                quizForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const formData = new FormData(quizForm);
+                    let score = 0;
+                    const answers = { q1: 'c', q2: 'b', q3: 'b', q4: 'c' };
+
+                    for (let [key, value] of formData.entries()) {
+                        if (value === answers[key]) {
+                            score++;
+                        }
+                    }
+
+                    const resultDiv = document.createElement('div');
+                    resultDiv.className = 'quiz-result';
+                    resultDiv.style.backgroundColor = score === 4 ? 'rgba(16, 185, 129, 0.2)' : 'rgba(139, 92, 246, 0.2)';
+                    resultDiv.style.color = score === 4 ? '#10B981' : '#A78BFA';
+                    resultDiv.innerHTML = `<h4>You scored ${score} out of 4!</h4>`;
+
+                    const existingResult = document.querySelector('.quiz-result');
+                    if (existingResult) existingResult.remove();
+
+                    quizForm.appendChild(resultDiv);
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>
